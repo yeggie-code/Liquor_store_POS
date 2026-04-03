@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasrine Liquor - POS System</title>
+    <meta name="description" content="Tasrine Liquor Point of Sale and Management System.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class='bx bx-wine'></i>
+                    <h2>Tasrine<span>.</span></h2>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard">
+                    <a href="#"><i class='bx bx-grid-alt'></i><span class="link_name">Dashboard</span></a>
+                </li>
+                <li data-view="pos">
+                    <a href="#"><i class='bx bx-cart-alt'></i><span class="link_name">Point of Sale</span></a>
+                </li>
+                <li data-view="inventory">
+                    <a href="#"><i class='bx bx-package'></i><span class="link_name">Inventory</span></a>
+                </li>
+                <li data-view="reports">
+                    <a href="#"><i class='bx bx-line-chart'></i><span class="link_name">Reports</span></a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="clock" id="clock">00:00:00</div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin Layout" class="profile-img">
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="view-container">
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view active-view">
+                    <div class="widgets-grid">
+                        <div class="widget glass-card">
+                            <div class="widget-icon primary-gradient"><i class='bx bx-dollar-circle'></i></div>
+                            <div class="widget-details">
+                                <h3>Today's Sales</h3>
+                                <p class="widget-value" id="dash-today-sales">KES 0</p>
+                            </div>
+                        </div>
+                        <div class="widget glass-card">
+                            <div class="widget-icon success-gradient"><i class='bx bx-trending-up'></i></div>
+                            <div class="widget-details">
+                                <h3>Total Profit</h3>
+                                <p class="widget-value" id="dash-total-profit">KES 0</p>
+                            </div>
+                        </div>
+                        <div class="widget glass-card">
+                            <div class="widget-icon warning-gradient"><i class='bx bx-package'></i></div>
+                            <div class="widget-details">
+                                <h3>Active Products</h3>
+                                <p class="widget-value" id="dash-total-products">0</p>
+                            </div>
+                        </div>
+                        <div class="widget glass-card danger-border">
+                            <div class="widget-icon danger-gradient"><i class='bx bx-error-alt'></i></div>
+                            <div class="widget-details">
+                                <h3>Low Stock</h3>
+                                <p class="widget-value danger-text" id="dash-low-stock">0 Alerts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-sections">
+                        <div class="recent-sales glass-card">
+                            <h3><i class='bx bx-history'></i> Recent Transactions</h3>
+                            <div class="table-responsive">
+                                <table class="custom-table" id="recent-transactions-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Items</th>
+                                            <th>Total (KES)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Recent transactions will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="low-stock-list glass-card">
+                            <h3><i class='bx bx-bell'></i> Low Stock Alerts</h3>
+                            <ul class="alert-list" id="low-stock-alerts">
+                                <!-- Alerts will be populated here -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- POS View -->
+                <section id="pos" class="view">
+                    <div class="pos-container">
+                        <div class="pos-products glass-card">
+                            <div class="pos-header">
+                                <input type="text" id="pos-search" placeholder="Search products (barcode/name)..." class="custom-input search-input">
+                                <div class="category-filters" id="pos-categories">
+                                    <button class="filter-btn active" data-category="all">All</button>
+                                    <button class="filter-btn" data-category="beer">Beer</button>
+                                    <button class="filter-btn" data-category="spirits">Spirits</button>
+                                    <button class="filter-btn" data-category="wine">Wine</button>
+                                    <button class="filter-btn" data-category="other">Other</button>
+                                </div>
+                            </div>
+                            <div class="products-grid" id="pos-products-grid">
+                                <!-- Products will be populated here -->
+                            </div>
+                        </div>
+                        <div class="pos-cart glass-card">
+                            <h3>Current Order</h3>
+                            <div class="cart-items" id="cart-items">
+                                <!-- Cart items will be added here -->
+                                <div class="empty-cart-msg">Cart is empty. Add products to start selling.</div>
+                            </div>
+                            <div class="cart-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="cart-subtotal">KES 0</span>
+                                </div>
+                                <div class="summary-row total-row">
+                                    <span>Total</span>
+                                    <span id="cart-total">KES 0</span>
+                                </div>
+                                <button class="btn btn-primary btn-checkout" id="btn-checkout" disabled>
+                                    <i class='bx bx-check-circle'></i> Complete Sale
+                                </button>
+                                <button class="btn btn-secondary btn-clear" id="btn-clear-cart">Clear Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Inventory View -->
+                <section id="inventory" class="view">
+                    <div class="inventory-header">
+                        <div class="search-wrap">
+                            <i class='bx bx-search'></i>
+                            <input type="text" id="inventory-search" placeholder="Search inventory..." class="custom-input">
+                        </div>
+                        <button class="btn btn-primary" id="btn-add-product">
+                            <i class='bx bx-plus'></i> Add Product
+                        </button>
+                    </div>
+                    
+                    <div class="glass-card table-wrapper">
+                        <table class="custom-table" id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Buy Price (KES)</th>
+                                    <th>Sell Price (KES)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Inventory items will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="reports" class="view">
+                    <div class="glass-card">
+                        <h3>Sales History</h3>
+                        <p>A list of all transactions will be displayed here for accounting purposes.</p>
+                        <div class="table-responsive top-margin">
+                            <table class="custom-table" id="all-transactions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Transaction ID</th>
+                                        <th>Items Sold</th>
+                                        <th>Revenue (KES)</th>
+                                        <th>Profit (KES)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- All transactions will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="stats-row top-margin">
+                            <button class="btn btn-danger" id="btn-reset-data">
+                                <i class='bx bx-trash'></i> Reset All Data
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content glass-card premium-shadow">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Add New Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="product-name" required class="custom-input" placeholder="e.g., Tusker Lager 500ml">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="product-category" required class="custom-input">
+                        <option value="beer">Beer</option>
+                        <option value="spirits">Spirits</option>
+                        <option value="wine">Wine</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Initial Stock Count</label>
+                        <input type="number" id="product-stock" required class="custom-input" min="0" placeholder="e.g., 50">
+                    </div>
+                    <div class="form-group">
+                        <label>Low Stock Alert At</label>
+                        <input type="number" id="product-low-stock" required class="custom-input" min="1" value="5">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Buying Price (KES)</label>
+                        <input type="number" id="product-bp" required class="custom-input" min="0" placeholder="e.g., 180">
+                    </div>
+                    <div class="form-group">
+                        <label>Selling Price (KES)</label>
+                        <input type="number" id="product-sp" required class="custom-input" min="0" placeholder="e.g., 250">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal (Full Screen Overlay) -->
+    <div class="modal show" id="login-modal" style="background: rgba(11, 15, 25, 0.95); z-index: 999;">
+        <div class="modal-content glass-card premium-shadow" style="max-width: 400px; text-align: center;">
+            <div class="logo" style="justify-content: center; margin-bottom: 24px;">
+                <i class='bx bx-wine' style="font-size: 48px;"></i>
+                <h2 style="font-size: 36px;">Tasrine<span>.</span></h2>
+            </div>
+            <h2>Staff Login</h2>
+            <form id="login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label>Email</label>
+                    <input type="email" id="login-email" required class="custom-input" placeholder="admin@tasrine.com">
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required class="custom-input" placeholder="••••••••">
+                </div>
+                <p id="login-error" class="danger-text" style="font-size: 14px; margin-bottom: 16px; display: none;"></p>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Compat libraries (Version 8 approach is easiest for simple HTML imports) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
